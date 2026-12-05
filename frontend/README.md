@@ -1,73 +1,40 @@
-# React + TypeScript + Vite
+# DeFi Super-App Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web interface for the DeFi Super-App protocol on **Arbitrum Sepolia** (`421614`), built with React 19, TypeScript, Vite, Tailwind CSS, Wagmi/Viem, RainbowKit, and Apollo Client.
 
-Currently, two official plugins are available:
+## Environment Variables
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Copy `.env.example` to `.env` before running locally:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cp .env.example .env
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Variable | Required | Description |
+| --- | --- | --- |
+| `VITE_ARBITRUM_SEPOLIA_RPC_URL` | Recommended | Dedicated Arbitrum Sepolia JSON-RPC URL (e.g., Alchemy/Infura). Falls back to the public RPC if unset. |
+| `VITE_SUBGRAPH_URL` | Yes (for Subgraph views) | The Graph query endpoint (`https://api.studio.thegraph.com/query/<id>/defi-superapp/<version>`). |
+| `VITE_WALLETCONNECT_PROJECT_ID` | Optional | WalletConnect Cloud project ID for WalletConnect modal support; browser wallets work without it. |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Local Development
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+npm run dev
 ```
+
+## Lint & Production Build
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+## Deploying to Vercel
+
+The included [`vercel.json`](vercel.json) configures Vite output and SPA client-side route rewrites (`/(.*) -> /index.html`).
+
+1. Import the repository in Vercel and set **Root Directory** to `frontend`.
+2. Keep **Framework Preset** as `Vite` (**Install Command**: `npm ci`, **Build Command**: `npm run build`, **Output Directory**: `dist`).
+3. Configure `VITE_ARBITRUM_SEPOLIA_RPC_URL`, `VITE_SUBGRAPH_URL`, and `VITE_WALLETCONNECT_PROJECT_ID` in **Environment Variables**.
